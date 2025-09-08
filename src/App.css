@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+body {
+  font-family: "Montserrat", sans-serif;
+}
+
+button {
+  cursor: pointer;
+}
+
+  .animated-border {
+    position: relative;
+    border-bottom: 1px solid #d1d5db; /* Tailwind gray-300 */
+  }
+
+  .animated-border input {
+    outline: none;
+    border: none;
+    width: 100%;
+    padding-bottom: 0.25rem; /* Some space for border */
+    background: transparent;
+  }
+
+  .animated-border::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    height: 2px;
+    width: 0;
+    background-color: #f97316; /* Tailwind orange-500 */
+    transition: width 0.3s ease, left 0.3s ease;
+  }
+
+  .animated-border input:focus + ::after {
+    width: 100%;
+    left: 0;
+  }
